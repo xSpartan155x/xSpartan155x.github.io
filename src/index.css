@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Figtree'; src: url('./fonts/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap }
+@font-face { font-family: 'Big Shoulders Display'; src: url('./fonts/big-shoulders-display-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: 'Outfit'; src: url('./fonts/outfit-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: 'Rubik'; src: url('./fonts/rubik-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap }
+@font-face { font-family: 'Barlow Condensed'; src: url('./fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap }
+@font-face { font-family: 'Baloo 2'; src: url('./fonts/baloo-2-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap }
+@font-face { font-family: 'Hanken Grotesk'; src: url('./fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: 'Inter'; src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+
+@theme {
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --color-ink: #0b0d0f;
+  --color-panel: #14181c;
+  --color-line: #2b3238;
+  --color-soft: #c3cad0;
+  --color-muted: #a3adb4;
+}
+
+/* Titles and colors of each game. The colors arrive as --accent and --ground from data/products.js */
+@utility title-tribe { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; text-transform: uppercase; --k: 1 }
+@utility title-alpha { font-family: 'Outfit', sans-serif; font-weight: 400; letter-spacing: -.03em; --k: .82 }
+@utility title-spawnpoint { font-family: 'Rubik', sans-serif; font-weight: 800; letter-spacing: -.03em; --k: .76 }
+@utility title-overclock { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: -.01em; --k: 1.12 }
+@utility title-safezone { font-family: 'Baloo 2', sans-serif; font-weight: 700; letter-spacing: -.02em; --k: 1.1 }
+@utility title-apex { font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; letter-spacing: -.035em; --k: .9 }
+@utility title-ets { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -.045em; --k: .72 }
+@utility hero-size { font-size: calc(clamp(3.5rem, 9vw, 7.25rem) * var(--k)); line-height: .98 }
+@utility band-size { font-size: calc(clamp(3.5rem, 6vw, 4.75rem) * var(--k)); line-height: 1.02 }
+
+@utility wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem) }
+@utility btn {
+  display: inline-flex; align-items: center; min-height: 3.25rem; padding-inline: 1.625rem; border-radius: 999px; font-weight: 700; transition: filter .15s;
+  &:hover { filter: brightness(1.12) }
+}
+@utility link { text-decoration: underline; text-underline-offset: .25em; &:hover { color: var(--color-soft) } }
+
+@layer base {
+  html { background: var(--color-ink); color: #fff; font-size: 100%; -webkit-text-size-adjust: 100% }
+  body { font-size: 1.125rem; line-height: 1.5 }
+  h1, h2 { text-wrap: balance }
+  button { cursor: pointer }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+}
