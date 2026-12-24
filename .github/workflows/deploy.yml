@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -37,5 +38,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # With Pages set to "Deploy from a branch", GitHub also publishes the raw source on every push.
+      # Wait for that to end, so that the built site is always the last one online. With "GitHub Actions" there is nothing to wait for.
+      - name: Wait for the automatic publishing
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" --jq '[.workflow_runs[] | select(.name == "pages build and deployment")][0].status // "none"' || echo unknown)
+            echo "$status"
+            if [ "$status" = completed ]; then break; fi
+            if [ "$status" = none ] && [ "$i" -gt 3 ]; then break; fi
+            sleep 8
+          done
       - id: deploy
         uses: actions/deploy-pages@v4
